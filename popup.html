@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>X Bookmarks Unarchiver</title>
+    <style>
+      body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 14px; width: 340px; }
+      h1 { font-size: 16px; margin: 0 0 10px; }
+      .row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+      button { padding: 8px 10px; border: 0; border-radius: 8px; cursor: pointer; }
+      button.primary { background: #1d9bf0; color: #fff; }
+      button.secondary { background: #eee; }
+      label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+      input[type="number"] { width: 80px; padding: 6px; border-radius: 6px; border: 1px solid #ccc; }
+      #status { font-size: 12px; color: #333; margin-top: 10px; white-space: pre-wrap; }
+      .hint { color: #666; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>Bookmarks Tools</h1>
+    <div class="row">
+      <label><input type="checkbox" id="openTab" checked /> Open tweet in a new tab first</label>
+    </div>
+    <div class="row">
+      <button class="primary" id="oneShot">Run once</button>
+      <button class="secondary" id="continuous">Run continuous</button>
+      <input type="number" id="maxCount" min="1" max="500" value="10" title="Max tweets to process in continuous mode"/>
+    </div>
+    <div class="row">
+      <button class="secondary" id="batchProcess">Fast batch</button>
+      <button class="secondary" id="scrollBottom">Scroll to bottom</button>
+    </div>
+    <div class="hint">Run this while you’re on the X Bookmarks page.</div>
+    <div id="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

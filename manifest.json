@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "X Bookmarks Unarchiver",
+  "version": "1.0.0",
+  "description": "Scroll to the bottom of X bookmarks, take the last tweet, (optionally) open it in a tab, then un-bookmark it.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "X Bookmarks Unarchiver"
+  },
+  "permissions": ["scripting", "activeTab", "tabs"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/i/bookmarks*", "https://twitter.com/i/bookmarks*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
