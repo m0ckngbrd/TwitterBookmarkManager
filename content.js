@@ -98,9 +98,21 @@ function extractTweetInfo(articleEl) {
 async function unbookmark(articleEl) {
   const btn = articleEl.querySelector('button[data-testid="removeBookmark"]');
   if (!btn) throw new Error("removeBookmark button not found.");
+  
+  // Capture the article height and current scroll position before removal
+  const articleHeight = articleEl.offsetHeight;
+  const currentScrollY = window.scrollY;
+  
   btn.click();
   // Reduced delay for faster processing
   await sleep(150);
+  
+  // Scroll up to compensate for the removed bookmark
+  // Scroll by the article height plus a small buffer for spacing
+  const scrollUpAmount = articleHeight + 20; // 20px buffer for spacing between tweets
+  const newScrollY = Math.max(0, currentScrollY - scrollUpAmount);
+  window.scrollTo({ top: newScrollY, behavior: 'instant' });
+  
   // Clear cache since DOM changed
   clearBookmarkedArticlesCache();
 }
