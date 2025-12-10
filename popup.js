@@ -1,5 +1,34 @@
+async function ensureContentScriptLoaded(tabId) {
+  return new Promise((resolve) => {
+    // Try to ping the content script
+    chrome.tabs.sendMessage(tabId, { type: "PING" }, (response) => {
+      if (chrome.runtime.lastError || !response) {
+        // Content script not loaded, inject it
+        chrome.scripting.executeScript(
+          {
+            target: { tabId: tabId },
+            files: ["content.js"]
+          },
+          () => {
+            if (chrome.runtime.lastError) {
+              console.error("Failed to inject content script:", chrome.runtime.lastError);
+              resolve(false);
+            } else {
+              // Wait a bit for the script to initialize
+              setTimeout(() => resolve(true), 100);
+            }
+          }
+        );
+      } else {
+        // Content script is already loaded
+        resolve(true);
+      }
+    });
+  });
+}
+
 function withActiveBookmarksTab(fn) {
-  chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
+  chrome.tabs.query({ active: true, currentWindow: true }, async tabs => {
     const tab = tabs[0];
     if (!tab || !tab.id) return;
 
@@ -11,6 +40,14 @@ function withActiveBookmarksTab(fn) {
       updateStatus("Please open the X Bookmarks page first: https://x.com/i/bookmarks");
       return;
     }
+
+    // Ensure content script is loaded before proceeding
+    const loaded = await ensureContentScriptLoaded(tab.id);
+    if (!loaded) {
+      updateStatus("⚠️ Failed to load content script. Please refresh the page.");
+      return;
+    }
+
     fn(tab.id);
   });
 }

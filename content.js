@@ -285,7 +285,9 @@ function showToast(message) {
 // Expose simple command handler for the popup
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   (async () => {
-    if (msg?.type === "SCROLL_TO_BOTTOM") {
+    if (msg?.type === "PING") {
+      sendResponse({ ok: true, loaded: true });
+    } else if (msg?.type === "SCROLL_TO_BOTTOM") {
       try {
         await scrollToBottom();
         showToast("Reached bottom");
